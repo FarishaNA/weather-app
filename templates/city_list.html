@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="list-container">
+    <div class="list-header">
+        <h1>{{ title }}</h1>
+        {% if list_type == 'recent' and cities %}
+        <form method="POST" action="{{ url_for('clear_recent') }}" style="display: inline;">
+            <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Clear all recent searches?')">
+                🗑️ Clear All
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if cities %}
+    <div class="city-grid">
+        {% for city in cities %}
+        <div class="city-card">
+            <a href="{{ url_for('weather', city=city) }}" class="city-link">
+                <div class="city-card-content">
+                    <span class="city-icon">📍</span>
+                    <span class="city-name">{{ city }}</span>
+                </div>
+                <span class="city-arrow">→</span>
+            </a>
+            
+            {% if list_type == 'saved' %}
+            <form method="POST" action="{{ url_for('unsave_city', city=city) }}" class="city-action">
+                <button 
+                    type="submit" 
+                    class="btn-icon" 
+                    title="Remove from saved"
+                    onclick="return confirm('Remove {{ city }} from saved cities?')"
+                >
+                    🗑️
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            {% if list_type == 'saved' %}⭐{% else %}🕐{% endif %}
+        </div>
+        <p class="empty-message">{{ empty_message }}</p>
+        <a href="/" class="btn btn-primary">Go to Home</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

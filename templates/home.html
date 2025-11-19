@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="search-box">
+        <h1 class="hero-title">Discover Weather Worldwide</h1>
+        <p class="hero-subtitle">Get real-time weather information for any city</p>
+        
+        <form method="POST" action="{{ url_for('search') }}" class="search-form">
+            <div class="search-input-group">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    name="city" 
+                    placeholder="Enter city name (e.g., London, Tokyo, New York)" 
+                    required
+                    autocomplete="off"
+                    class="search-input"
+                >
+                <button type="submit" class="search-button">
+                    Search Weather
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="quick-access">
+        {% if saved %}
+        <div class="quick-section">
+            <h3 class="quick-title">⭐ Saved Cities</h3>
+            <div class="quick-links">
+                {% for city in saved[:5] %}
+                <a href="{{ url_for('weather', city=city) }}" class="quick-link">
+                    {{ city }}
+                </a>
+                {% endfor %}
+                {% if saved|length > 5 %}
+                <a href="{{ url_for('saved_cities') }}" class="quick-link-more">
+                    +{{ saved|length - 5 }} more
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if recent %}
+        <div class="quick-section">
+            <h3 class="quick-title">🕐 Recent Searches</h3>
+            <div class="quick-links">
+                {% for city in recent[:5] %}
+                <a href="{{ url_for('weather', city=city) }}" class="quick-link">
+                    {{ city }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🌡️</div>
+            <h3>Real-time Data</h3>
+            <p>Get current temperature, humidity, and wind speed</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Save Favorites</h3>
+            <p>Keep track of your favorite locations</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Auto Updates</h3>
+            <p>Weather data cached for 5 minutes</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
